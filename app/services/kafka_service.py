@@ -3,7 +3,8 @@ import struct
 
 class KafkaServer:
     def __init__(self):
-
+        pass
+    
     def start(self):
         print("Starting Kafka server...")
         server = socket.create_server(("localhost", 9092), reuse_port=True)
