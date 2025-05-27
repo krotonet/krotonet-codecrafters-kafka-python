@@ -18,7 +18,6 @@ class KafkaServer:
         # Read some bytes from client (you can ignore the content for now)
         print("Waiting for client request...")
         req = client_socket.recv(4096)
-        print(f"Received request: {req}")
 
         # Build and send response
         
