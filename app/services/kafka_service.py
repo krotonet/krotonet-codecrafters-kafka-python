@@ -22,8 +22,10 @@ class KafkaServer:
 
         # Build and send response
         
-        header = struct.pack(">i", 7)
-        message_size = struct.pack(">i", 4 + len(header))  # size of header only (4 bytes)
+        correlation_id = 7
+        message_length = 4
+        header = struct.pack(">i", correlation_id)
+        message_size = struct.pack(">i", message_length + len(header))  # size of header only (4 bytes)
         response = message_size + header
         print(f"Sending response: {response}")
         client_socket.sendall(response)
