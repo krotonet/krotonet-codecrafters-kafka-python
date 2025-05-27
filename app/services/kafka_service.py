@@ -21,14 +21,15 @@ class KafkaServer:
         print(f"Received request: {req}")
 
         # Build and send response
-        response_bytes = build_response()
-        print(f"Sending response: {response_bytes}")
-        client_socket.sendall(response_bytes)
+        
+        header = struct.pack(">i", 7)
+        message_size = struct.pack(">i", 4 + len(header))  # size of header only (4 bytes)
+        response = message_size + header
+        print(f"Sending response: {response}")
+        client_socket.sendall(response)
 
     def build_response(self):
         header = struct.pack(">i", 7)
         message_size = struct.pack(">i", 4 + len(header))  # size of header only (4 bytes)
         response = message_size + header
-        print(f"Response built with size: {len(response)} bytes")
-        print(f"Response content: {response}")
         return response
