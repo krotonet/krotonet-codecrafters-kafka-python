@@ -1,5 +1,5 @@
 import socket  # noqa: F401
-from services.kafka_service import KafkaServer
+# from services.kafka_service import KafkaServer
 
 
 def main():
