@@ -29,4 +29,6 @@ class KafkaServer:
         header = struct.pack(">i", 7)
         message_size = struct.pack(">i", 4 + len(header))  # size of header only (4 bytes)
         response = message_size + header
+        print(f"Response built with size: {len(response)} bytes")
+        print(f"Response content: {response}")
         return response
