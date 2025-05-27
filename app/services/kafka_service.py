@@ -4,7 +4,6 @@ import struct
 class KafkaServer:
     def __init__(self):
         self.host = "localhost"
-        self.port = PORT
 
     def start(self):
         print("Starting Kafka server...")
