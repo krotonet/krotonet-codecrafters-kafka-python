@@ -10,16 +10,10 @@ class KafkaServer:
         print("Starting Kafka server...")
         server = socket.create_server(("localhost", 9092), reuse_port=True)
         while True:
-            connection, address = server.accept()  # wait for client
-            _ = connection.recv(4096)  # receive the incoming request
-            correlation_id = 7
-            header = struct.pack(">i", correlation_id)  # pack the correlation ID
-            message_size = struct.pack(
-                ">i", 4 + len(header)
-            )  # size of header only (4 bytes)
-            response = message_size + header  # construct response
-            connection.sendall(response)  # send the response back to client
-            # connection.close()  # close the connection
+            client_socket, addr = server.accept()
+            print(f"Client connected from {addr}")
+            self.handle_client(client_socket)
+            client_socket.close()
 
     def handle_client(self, client_socket):
         # Read some bytes from client (you can ignore the content for now)
