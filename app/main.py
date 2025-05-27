@@ -1,4 +1,5 @@
 import socket  # noqa: F401
+from server.kafka_server import KafkaServer
 
 
 def main():
@@ -6,7 +7,7 @@ def main():
     # they'll be visible when running tests.
     print("Logs from your program will appear here!")
     
-    server = kafka_service.KafkaServer()
+    server = KafkaServer()
     server.start()
 
 
