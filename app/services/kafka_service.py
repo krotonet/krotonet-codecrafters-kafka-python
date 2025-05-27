@@ -3,8 +3,8 @@ import struct
 
 class KafkaServer:
     def __init__(self):
-        pass
-    
+        self.host = "localhost"
+
     def start(self):
         print("Starting Kafka server...")
         server = socket.create_server(("localhost", 9092), reuse_port=True)
@@ -18,21 +18,15 @@ class KafkaServer:
         # Read some bytes from client (you can ignore the content for now)
         print("Waiting for client request...")
         req = client_socket.recv(4096)
+        print(f"Received request: {req}")
 
         # Build and send response
-        header = struct.pack(">i", 7)
-        message_size = struct.pack(">i", 4 + len(header))  # size of header only (4 bytes)
-
-        response = message_size + header
-        client_socket.sendall(response)
-        print("Response sent to client.")
+        response_bytes = build_response()
+        print(f"Sending response: {response_bytes}")
+        client_socket.sendall(response_bytes)
 
     def build_response(self):
-        header = struct.pack(
-            ">i", 7
-        )
-        message_size = struct.pack(
-            ">i", 4 + len(header)
-        )  # size of header only (4 bytes)
+        header = struct.pack(">i", 7)
+        message_size = struct.pack(">i", 4 + len(header))  # size of header only (4 bytes)
         response = message_size + header
         return response
